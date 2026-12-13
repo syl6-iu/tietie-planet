@@ -52,7 +52,7 @@ function Joystick({ player, controller, color }: { player: 0 | 1; controller: Ga
       onPointerMove={(event) => { if (pointerRef.current === event.pointerId) move(event.clientX, event.clientY); }}
       onPointerUp={release}
       onPointerCancel={release}
-      aria-label={player === 0 ? "小火花移动摇杆" : "小露珠移动摇杆"}
+      aria-label={player === 0 ? "粉面菜蛋移动摇杆" : "缺牙齿移动摇杆"}
     >
       <div className="joystick-arrows">✦</div>
       <div className="joystick-knob" style={{ transform: `translate(${knob.x * 34}px, ${knob.y * 34}px)` }} />
@@ -61,13 +61,13 @@ function Joystick({ player, controller, color }: { player: 0 | 1; controller: Ga
 }
 
 function PlayerControls({ player, ui, controller, compact = false }: { player: 0 | 1; ui: UIState; controller: GameController; compact?: boolean }) {
-  const color = player === 0 ? "#ff7697" : "#61d8d0";
+  const color = player === 0 ? "#ff7697" : "#ffc54f";
   const cooldown = ui.players[player]?.cooldown ?? 0;
   const otherReady = ui.players[1 - player]?.actionTime ?? 0;
   const comboReady = ui.bond >= 50 && otherReady > 0;
   return (
     <div className={`control-cluster ${compact ? "compact" : ""}`}>
-      <div className="player-control-label" style={{ color }}>{player === 0 ? "小火花" : "小露珠"}</div>
+      <div className="player-control-label" style={{ color }}>{player === 0 ? "粉面菜蛋" : "缺牙齿"}</div>
       <Joystick player={player} controller={controller} color={color} />
       <button
         className={`skill-button ${comboReady ? "combo-ready" : ""}`}
@@ -163,8 +163,8 @@ export default function Home() {
               </div>
               <div className="menu-footer"><span>无需下载</span><i /> <span>3 个短关卡</span><i /> <span>最高分 {ui.highScore.toLocaleString()}</span></div>
             </section>
-            <div className="character-note note-coral"><b>小火花</b><span>冲撞 · 破甲</span></div>
-            <div className="character-note note-mint"><b>小露珠</b><span>净化 · 消弹</span></div>
+            <div className="character-note note-coral"><b>粉面菜蛋</b><span>冲撞 · 破甲</span></div>
+            <div className="character-note note-mint"><b>缺牙齿</b><span>净化 · 消弹</span></div>
           </main>
         )}
 
@@ -176,7 +176,7 @@ export default function Home() {
               <h1>今晚，星球见。</h1>
               <p className="hero-copy">一人创建房间，另一人输入 6 位房间码。<br />两台手机都需要保持页面打开。</p>
               <button className="primary-button" disabled={ui.connecting} onClick={() => void run(() => controllerRef.current!.host())}>
-                <Link2 size={20} /><span><strong>{ui.connecting && ui.mode === "host" ? "正在创建…" : "创建我们的房间"}</strong><small>我来做房主，小火花</small></span>
+                <Link2 size={20} /><span><strong>{ui.connecting && ui.mode === "host" ? "正在创建…" : "创建我们的房间"}</strong><small>我来做房主，粉面菜蛋</small></span>
               </button>
               <div className="divider"><span>或者加入 TA</span></div>
               <label className="room-label" htmlFor="room-code">输入房间码</label>
@@ -186,7 +186,7 @@ export default function Home() {
                 onKeyDown={(event) => { if (event.key === "Enter") void run(() => controllerRef.current!.join(roomInput)); }}
               />
               <button className="secondary-button join-button" disabled={ui.connecting || roomInput.length !== 6} onClick={() => void run(() => controllerRef.current!.join(roomInput))}>
-                <Gamepad2 size={20} /><span><strong>{ui.connecting && ui.mode === "client" ? "正在连接…" : "加入房间"}</strong><small>我是小露珠，准备贴贴</small></span>
+                <Gamepad2 size={20} /><span><strong>{ui.connecting && ui.mode === "client" ? "正在连接…" : "加入房间"}</strong><small>我是缺牙齿，准备贴贴</small></span>
               </button>
               {error && <div className="error-box" role="alert">{error}</div>}
               <p className="privacy-note">点对点加密直连 · 不注册 · 不保存聊天记录<br />公共信令仅用于牵线，网络受限时可改玩同屏模式</p>
@@ -255,7 +255,7 @@ export default function Home() {
                 {([0, 1] as const).map((player) => {
                   const canPick = ui.mode === "local" || ui.localPlayer === player;
                   return <div className="upgrade-column" key={player}>
-                    <h3 style={{ color: player === 0 ? "#e95980" : "#249c9c" }}>{player === 0 ? "⚡ 小火花" : "🫧 小露珠"}</h3>
+                    <h3 style={{ color: player === 0 ? "#e95980" : "#c77a18" }}>{player === 0 ? "⚡ 粉面菜蛋" : "🫧 缺牙齿"}</h3>
                     {upgradeOptions(player, ui.level).map((option) => <button
                       key={option.id} className={`upgrade-option ${ui.picks[player] === option.id ? "selected" : ""}`}
                       disabled={!canPick || !!ui.picks[player]} onClick={() => controllerRef.current?.chooseUpgrade(player, option.id)}>

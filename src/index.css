@@ -6,7 +6,7 @@
   --cream: #fffaf5;
   --ink: #302b50;
   --coral: #ff7697;
-  --mint: #61d8d0;
+  --mint: #ffc54f;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -45,7 +45,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffd66b; outline-
 .character-note b { font-size: 14px; }
 .character-note span { color: #8e8296; font-size: 10px; }
 .note-coral { left: 50%; color: #d94f7c; transform: rotate(-4deg); }
-.note-mint { right: 8%; color: #289ca8; transform: rotate(4deg); animation-delay: -1.5s; }
+.note-mint { right: 8%; color: #c77a18; transform: rotate(4deg); animation-delay: -1.5s; }
 .icon-button { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; background: rgba(255,255,255,.85); box-shadow: 0 4px 16px rgba(35,27,60,.1); }
 .icon-button svg { width: 20px; }
 .global-mute { position: absolute; top: max(18px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right)); }
@@ -97,7 +97,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffd66b; outline-
 .health-track, .bond-track { flex: 1; height: 8px; overflow: hidden; border-radius: 10px; background: rgba(15,12,35,.35); }
 .health-track > div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff6f91, #ffb0bd); transition: width .25s; }
 .bond-row > span { min-width: 51px; color: #e7d9ec; font-size: 9px; }
-.bond-track > div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7bd7cf, #ff9db5); transition: width .2s; }
+.bond-track > div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffc54f, #ff9db5); transition: width .2s; }
 .bond-track > div.charged { background: linear-gradient(90deg, #ffd66b, #ff8cac); box-shadow: 0 0 12px #ffd66b; }
 .objective-pill { justify-self: center; padding: 5px 11px; border-radius: 20px; background: rgba(255,250,245,.88); color: #665874; font-size: 10px; font-weight: 700; box-shadow: 0 3px 10px rgba(25,20,50,.08); }
 .tutorial-toast { justify-self: center; margin-top: 3px; padding: 7px 12px; border-radius: 12px; background: rgba(48,43,80,.8); color: #fff7dc; font-size: 11px; animation: toast-in .3s both; }

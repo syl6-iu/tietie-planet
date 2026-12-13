@@ -1,9 +1,7 @@
 import * as THREE from "three";
 import { COLORS, WORLD } from "./config";
+import { createFoodCharacter } from "./food-characters";
 import type { World } from "./world";
-
-const PLAYER_COLORS = [COLORS.coral, COLORS.mint] as const;
-const PLAYER_DARK = [COLORS.coralDark, COLORS.mintDark] as const;
 
 function seeded(seed: number): () => number {
   return () => {
@@ -26,57 +24,6 @@ function blobShadow(radius: number): THREE.Mesh {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = 0.035;
   return shadow;
-}
-
-function createCharacter(index: 0 | 1): THREE.Group {
-  const group = new THREE.Group();
-  const color = PLAYER_COLORS[index];
-  const dark = PLAYER_DARK[index];
-  const body = new THREE.Mesh(new THREE.SphereGeometry(0.53, 20, 14), material(color));
-  body.scale.set(1, 1.08, 0.9);
-  body.position.y = 0.78;
-  body.name = "body";
-  group.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), material(color));
-  head.position.set(0, 1.38, 0.03);
-  group.add(head);
-  const earGeometry = index === 0 ? new THREE.ConeGeometry(0.2, 0.45, 4) : new THREE.SphereGeometry(0.2, 12, 8);
-  for (const side of [-1, 1]) {
-    const ear = new THREE.Mesh(earGeometry, material(dark));
-    ear.position.set(side * 0.31, index === 0 ? 1.78 : 1.62, 0);
-    if (index === 1) ear.scale.set(0.8, 1.5, 0.75);
-    if (index === 0) ear.rotation.z = side * -0.18;
-    group.add(ear);
-  }
-  const eyeMaterial = material(COLORS.ink, 0.45);
-  for (const side of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), eyeMaterial);
-    eye.position.set(side * 0.18, 1.43, 0.46);
-    eye.scale.set(0.85, 1.25, 0.65);
-    group.add(eye);
-    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), material(dark));
-    foot.position.set(side * 0.26, 0.3, 0.1);
-    foot.scale.set(1.1, 0.55, 1.3);
-    foot.name = side < 0 ? "footL" : "footR";
-    group.add(foot);
-    const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 6), new THREE.MeshBasicMaterial({ color: 0xffb0b9 }));
-    cheek.position.set(side * 0.31, 1.29, 0.43);
-    cheek.scale.set(1.25, 0.65, 0.4);
-    group.add(cheek);
-  }
-  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.018, 6, 12, Math.PI), eyeMaterial);
-  mouth.position.set(0, 1.29, 0.48);
-  mouth.rotation.z = Math.PI;
-  group.add(mouth);
-  const badge = new THREE.Mesh(
-    index === 0 ? new THREE.OctahedronGeometry(0.13, 0) : new THREE.TorusGeometry(0.12, 0.035, 8, 16),
-    material(COLORS.white, 0.4, COLORS.white),
-  );
-  badge.position.set(0, 0.84, 0.48);
-  if (index === 1) badge.rotation.x = Math.PI / 2;
-  group.add(badge);
-  group.add(blobShadow(0.63));
-  return group;
 }
 
 function createEnemy(): THREE.Group {
@@ -121,7 +68,7 @@ export class GameRenderer {
   private scene = new THREE.Scene();
   private camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 120);
   private world: World;
-  private playerMeshes = [createCharacter(0), createCharacter(1)];
+  private playerMeshes = [createFoodCharacter(0), createFoodCharacter(1)];
   private enemyMeshes = Array.from({ length: WORLD.MAX_ENEMIES }, () => createEnemy());
   private shardMeshes: THREE.Mesh[] = [];
   private projectileMeshes: THREE.Mesh[] = [];
@@ -274,7 +221,7 @@ export class GameRenderer {
     const midX = (this.world.players[0].x + this.world.players[1].x) * 0.5;
     const midZ = (this.world.players[0].z + this.world.players[1].z) * 0.5;
     const portraitTitle = this.world.phase === "title" && window.innerWidth / window.innerHeight < 0.85;
-    const desiredZ = portraitTitle ? midZ - 3.2 : midZ;
+    const desiredZ = portraitTitle ? midZ - 4.15 : midZ;
     const follow = 1 - Math.exp(-dt * 3.5);
     this.cameraTarget.x += (midX - this.cameraTarget.x) * follow;
     this.cameraTarget.z += (desiredZ - this.cameraTarget.z) * follow;
@@ -303,8 +250,8 @@ export class GameRenderer {
     else group.rotation.y = Math.atan2(state.facingX, state.facingZ);
     const body = group.getObjectByName("body");
     if (body) {
-      const action = state.actionTime > 0 ? 0.16 : 0;
-      body.scale.set(1 + action, 1.08 - action, 0.9 + action);
+      const action = state.actionTime > 0 ? 0.07 : 0;
+      body.scale.set(1 + action, 1 - action * 0.7, 1 + action);
     }
     const left = group.getObjectByName("footL");
     const right = group.getObjectByName("footR");
@@ -441,7 +388,10 @@ export class GameRenderer {
       if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
         object.geometry.dispose();
         const materials = Array.isArray(object.material) ? object.material : [object.material];
-        for (const mat of materials) mat.dispose();
+        for (const mat of materials) {
+          if (mat instanceof THREE.MeshStandardMaterial || mat instanceof THREE.MeshBasicMaterial || mat instanceof THREE.PointsMaterial) mat.map?.dispose();
+          mat.dispose();
+        }
       }
     });
     this.renderer.dispose();
